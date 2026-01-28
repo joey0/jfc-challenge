@@ -252,13 +252,13 @@ extension ContactsView {
             business.name = businessName
             business.email = businessEmail
             business.category = selectedCategory?.name ?? "Uncategorized"
-            business.tags = Array(selectedBusinessTags).map { $0.name }
+            business.tags = tagNames
         } else {
             let newBusiness = Business(
                 name: businessName,
                 email: businessEmail,
                 category: selectedCategory?.name ?? "Uncategorized",
-                tags: Array(selectedBusinessTags).map { $0.name }
+                tags: tagNames
             )
             modelContext.insert(newBusiness)
         }
